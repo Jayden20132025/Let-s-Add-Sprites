@@ -5,18 +5,18 @@ import random
 pygame.init()
 
 # Custom event IDs for color change events
-SPRITE_COLOR_CHANGE_EVENT = pygame.USERVENT + 1
+SPRITE_COLOR_CHANGE_EVENT = pygame.USEREVENT + 1
 BACKGROUND_COLOR_CHANGE_EVENT = pygame.USEREVENT + 2
 
 # Define basic colors using pygame.color
 # Background colors
-BLUE = pygame.color('blue')
-LIGHTBLUE = pygame.color('lightblue')
-DARKBLUE = pygame.color('darkblue')
-YELLOW = pygame.color('yellow')
-MAGENTA = pygame.color('magenta')
-ORANGE = pygame.color('orange')
-WHITE = pygame.color('white')
+BLUE = pygame.Color('blue')
+LIGHTBLUE = pygame.Color('lightblue')
+DARKBLUE = pygame.Color('darkblue')
+YELLOW = pygame.Color('yellow')
+MAGENTA = pygame.Color('magenta')
+ORANGE = pygame.Color('orange')
+WHITE = pygame.Color('white')
 
 class Sprite(pygame.sprite.Sprite):
 
@@ -35,7 +35,7 @@ class Sprite(pygame.sprite.Sprite):
             self.velocity[0] = -self.velocity[0]
             boundary_hit = True
         if self.rect.top <= 0 or self.rect.bottom >= 400:
-            self.velocity[1] = -self.velecity[1]
+            self.velocity[1] = -self.velocity[1]
             boundary_hit = True
 
         if boundary_hit:
@@ -63,7 +63,7 @@ bg_color = BLUE
 screen.fill(bg_color)
 
 exit = False
-clock = pygame.time.clock()
+clock = pygame.time.Clock()
 
 while not exit:
     for event in pygame.event.get():
